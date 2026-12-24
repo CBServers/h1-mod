@@ -108,8 +108,16 @@ namespace party
 
 			perform_game_initialization();
 
-			if (game::VirtualLobby_Loaded())
+			// The second flag is set while the virtual lobby is still loading.
+			const auto lobby_loaded = game::VirtualLobby_Loaded();
+			if (lobby_loaded || *reinterpret_cast<bool*>(0x2E6EC9E_b))
 			{
+				if (!lobby_loaded)
+				{
+					// Forces new client buffers, the lobby's hold 4 packets and a match writes 8 or 16.
+					*reinterpret_cast<int*>(0x35637A8_b) = -1;
+				}
+
 				// exit from virtuallobby
 				utils::hook::invoke<void>(0x13C9C0_b, 1);
 			}

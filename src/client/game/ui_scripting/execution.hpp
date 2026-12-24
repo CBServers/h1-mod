@@ -14,6 +14,17 @@ namespace ui_scripting
 
 	bool notify(const std::string& name, const event_arguments& arguments);
 
+	enum class title_menu
+	{
+		closed,
+		covered, // a popup is on top of it
+		signing_in, // Play Online was pressed and the online data is being fetched
+		idle,
+	};
+
+	title_menu get_title_menu();
+	bool press_play_online();
+
 	arguments call_script_function(const function& function, const arguments& arguments);
 
 	script_value get_field(const userdata& self, const script_value& key);
