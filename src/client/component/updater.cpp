@@ -14,6 +14,7 @@
 
 #include <utils/concurrency.hpp>
 #include <utils/cryptography.hpp>
+#include <utils/flags.hpp>
 #include <utils/io.hpp>
 #include <utils/nt.hpp>
 #include <utils/properties.hpp>
@@ -355,7 +356,7 @@ namespace updater
 #ifdef _DEBUG
 		return false;
 #else
-		return cl_auto_update->current.enabled;
+		return !utils::flags::has_flag("noupdate") && cl_auto_update->current.enabled;
 #endif
 	}
 

@@ -16,6 +16,7 @@
 #include "party.hpp"
 #include "game/demonware/services.hpp"
 
+#include <utils/flags.hpp>
 #include <utils/hook.hpp>
 #include <utils/io.hpp>
 
@@ -132,6 +133,11 @@ namespace mods
 
 			const auto mode = game::environment::is_mp() ? "-multiplayer "s : "-singleplayer "s;
 			add_arg(mode);
+
+			if (utils::flags::has_flag("noupdate"))
+			{
+				add_arg("-noupdate");
+			}
 
 			if (mod_path.has_value())
 			{
