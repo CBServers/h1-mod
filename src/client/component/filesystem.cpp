@@ -4,6 +4,7 @@
 #include "command.hpp"
 #include "console.hpp"
 #include "filesystem.hpp"
+#include "localization.hpp"
 #include "localized_strings.hpp"
 #include "mods.hpp"
 #include "updater.hpp"
@@ -70,7 +71,8 @@ namespace filesystem
 
 			const auto code = game::SEH_GetCurrentLanguageName();
 
-			if (!::utils::io::file_exists(LANGUAGE_FILE) or ::utils::io::file_size(LANGUAGE_FILE) == 0)
+			if (!localization::get_language_name() &&
+				(!::utils::io::file_exists(LANGUAGE_FILE) or ::utils::io::file_size(LANGUAGE_FILE) == 0))
 			{
 				::utils::io::write_file(LANGUAGE_FILE, code);
 			}

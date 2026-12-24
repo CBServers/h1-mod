@@ -1,6 +1,8 @@
 #include <std_include.hpp>
 #include "../steam.hpp"
 
+#include "component/localization.hpp"
+
 namespace steam
 {
 	bool apps::BIsSubscribed()
@@ -25,12 +27,13 @@ namespace steam
 
 	const char* apps::GetCurrentGameLanguage()
 	{
-		return language;
+		static const auto name = localization::get_language_name();
+		return name ? name->data() : language;
 	}
 
 	const char* apps::GetAvailableGameLanguages()
 	{
-		return language;
+		return GetCurrentGameLanguage();
 	}
 
 	bool apps::BIsSubscribedApp(unsigned int appID)

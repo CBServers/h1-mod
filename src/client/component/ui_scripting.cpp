@@ -7,6 +7,7 @@
 #include "scheduler.hpp"
 #include "command.hpp"
 
+#include "localization.hpp"
 #include "localized_strings.hpp"
 #include "console.hpp"
 #include "discord.hpp"
@@ -488,6 +489,11 @@ namespace ui_scripting
 				{
 					utils::io::write_file("players2/default/language", language);
 				}
+			};
+
+			game_type["islanguagefixed"] = [](const game&)
+			{
+				return localization::get_language_name().has_value();
 			};
 
 			game_type["islanguageavailable"] = [](const game&, const std::string& language)

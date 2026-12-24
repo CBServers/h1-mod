@@ -320,6 +320,8 @@ namespace game
 
 	WEAK symbol<const char*()> SEH_GetCurrentLanguageCode{0x3E5FB0, 0x585090};
 	WEAK symbol<const char*()> SEH_GetCurrentLanguageName{0x3E6030, 0x5850F0};
+	WEAK symbol<bool(const char* name, int* langIndex)> SEH_GetLanguageIndexForName{0x3E6060, 0x585120};
+	WEAK symbol<const char*(int langIndex)> SEH_GetLanguageName{0x3E61D0, 0x585290};
 
 	WEAK symbol<const char*(const char*)> UI_GetMapDisplayName{0x0, 0x4DDEE0};
 	WEAK symbol<const char*(const char*)> UI_GetGameTypeDisplayName{0x0, 0x4DD8C0};
